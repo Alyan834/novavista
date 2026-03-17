@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Nova Vista | AI Automation Agency</title>
+<meta name="description" content="Nova Vista — AI Automation, Web Infrastructure & SEO/AEO Agency by Alyan Ejaz"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#F8FAFC;--surface:#fff;--surface2:#F1F5F9;
+  --border:#E2E8F0;--border2:#CBD5E1;
+  --cobalt:#0052FF;--cobalt2:#1A66FF;--cobaltlight:#EEF3FF;--cobaltshadow:rgba(0,82,255,.13);
+  --head:#1E293B;--body:#475569;--muted:#94A3B8;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--head);font-family:'Segoe UI','Inter',sans-serif;line-height:1.6}
+
+/* ── NAVBAR ── */
+nav{position:sticky;top:0;z-index:999;background:rgba(248,250,252,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 5%;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:34px;height:34px;background:var(--cobalt);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.nav-logo-text{font-size:17px;font-weight:700;color:var(--head)}
+.nav-logo-text span{color:var(--cobalt)}
+.nav-links{display:flex;gap:4px}
+.nav-links a{color:var(--body);text-decoration:none;font-size:13.5px;padding:7px 13px;border-radius:8px;transition:.2s}
+.nav-links a:hover{background:var(--surface2);color:var(--head)}
+.nav-cta{background:var(--cobalt);color:#fff;border:none;padding:9px 20px;border-radius:9px;font-size:13.5px;font-weight:500;cursor:pointer;text-decoration:none;transition:.2s;box-shadow:0 1px 4px var(--cobaltshadow)}
+.nav-cta:hover{background:var(--cobalt2);box-shadow:0 4px 14px var(--cobaltshadow)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--head);border-radius:2px;transition:.3s}
+.mobile-menu{display:none;flex-direction:column;gap:4px;padding:12px 5% 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+.mobile-menu a{color:var(--body);text-decoration:none;font-size:14px;padding:10px 14px;border-radius:8px}
+.mobile-menu a:hover{background:var(--surface2)}
+.mobile-menu.open{display:flex}
+
+/* ── TICKER ── */
+.ticker{border-bottom:1px solid var(--border);background:var(--surface);padding:8px 0;overflow:hidden;display:flex;align-items:center}
+.ticker-label{flex-shrink:0;padding:0 20px;border-right:1px solid var(--border);margin-right:20px;display:flex;align-items:center;gap:7px}
+.ticker-dot{width:7px;height:7px;border-radius:50%;background:var(--cobalt);animation:blink 2s ease infinite}
+.ticker-lbl{font-size:11px;font-weight:600;letter-spacing:.5px;color:var(--cobalt);text-transform:uppercase}
+.ticker-wrap{overflow:hidden;flex:1}
+.ticker-track{display:flex;gap:52px;white-space:nowrap;animation:ticker 38s linear infinite}
+.ticker-item{font-size:12.5px;color:var(--muted)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── HERO ── */
+.hero{padding:88px 5% 72px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--cobaltlight);border:1px solid rgba(0,82,255,.15);padding:5px 14px;border-radius:99px;margin-bottom:24px}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:#10B981;animation:blink 2s ease infinite}
+.hero-badge-text{font-size:12px;font-weight:500;color:var(--cobalt)}
+.hero h1{font-size:clamp(30px,4vw,52px);font-weight:700;line-height:1.1;letter-spacing:-.8px;margin-bottom:20px}
+.hero h1 span{color:var(--cobalt)}
+.hero p{font-size:16px;color:var(--body);line-height:1.75;max-width:460px;margin-bottom:36px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.btn-primary{background:var(--cobalt);color:#fff;border:none;padding:13px 26px;border-radius:9px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;box-shadow:0 1px 4px var(--cobaltshadow);transition:.2s}
+.btn-primary:hover{background:var(--cobalt2);box-shadow:0 6px 20px var(--cobaltshadow);transform:translateY(-1px)}
+.btn-secondary{background:var(--surface);border:1px solid var(--border);color:var(--head);padding:13px 26px;border-radius:9px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:.2s}
+.btn-secondary:hover{box-shadow:0 4px 12px rgba(0,0,0,.08);transform:translateY(-1px);border-color:var(--border2)}
+.hero-stats{display:flex;gap:32px;padding-top:32px;border-top:1px solid var(--border)}
+.stat-num{font-size:24px;font-weight:700;letter-spacing:-.5px}
+.stat-label{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* hero dashboard card */
+.hero-visual{display:flex;flex-direction:column;gap:14px}
+.hv-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.hv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.hv-icon{width:36px;height:36px;border-radius:9px;background:var(--cobaltlight);display:flex;align-items:center;justify-content:center;font-size:16px}
+.hv-badge-live{background:#ECFDF5;color:#059669;font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px}
+.hv-title{font-size:13px;font-weight:600;margin-bottom:3px}
+.hv-sub{font-size:12px;color:var(--muted);margin-bottom:14px}
+.prog-item{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.prog-lbl{font-size:11px;color:var(--muted);width:64px;flex-shrink:0}
+.prog-bg{flex:1;height:5px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:var(--cobalt);border-radius:99px}
+.prog-pct{font-size:11px;font-weight:500;color:var(--cobalt);width:30px;text-align:right}
+.hv-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hv-mini{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.hv-mini-num{font-size:20px;font-weight:700;letter-spacing:-.5px}
+.hv-mini-lbl{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* ── BENTO ── */
+.bento-section{padding:72px 5%;max-width:1200px;margin:0 auto}
+.section-eyebrow{font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--cobalt);margin-bottom:10px}
+.section-title{font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-.4px;margin-bottom:10px}
+.section-sub{font-size:15px;color:var(--body);margin-bottom:44px;max-width:520px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(60px,auto);gap:14px}
+.bcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;box-shadow:0 1px 4px rgba(0,0,0,.04);transition:.25s;cursor:pointer;position:relative;overflow:hidden;text-decoration:none;color:inherit;display:block}
+.bcard:hover{box-shadow:0 8px 28px rgba(0,0,0,.09);transform:translateY(-2px);border-color:var(--border2)}
+.b-ai{grid-column:span 5;grid-row:span 2;background:var(--cobalt);border-color:var(--cobalt)}
+.b-web{grid-column:span 4;grid-row:span 2}
+.b-seo{grid-column:span 3;grid-row:span 2}
+.b-s1,.b-s2,.b-s3{grid-column:span 3}
+.b-s4{grid-column:span 3;background:var(--cobaltlight);border-color:rgba(0,82,255,.2)}
+.bcard-icon{font-size:28px;margin-bottom:14px}
+.bcard-title{font-size:16px;font-weight:700;margin-bottom:8px;letter-spacing:-.2px}
+.bcard-desc{font-size:13px;line-height:1.65;color:var(--body)}
+.b-ai .bcard-title,.b-ai .bcard-desc,.b-ai .bcard-arrow{color:#fff!important}
+.b-ai .bcard-desc{color:rgba(255,255,255,.78)!important}
+.bcard-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.bcard-pill{border:1px solid var(--border);background:var(--surface2);color:var(--body);font-size:11px;padding:3px 10px;border-radius:99px}
+.b-ai .bcard-pill{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:rgba(255,255,255,.9)}
+.bcard-arrow{position:absolute;bottom:22px;right:22px;width:28px;height:28px;background:var(--cobaltlight);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--cobalt);transition:.2s}
+.bcard:hover .bcard-arrow{background:var(--cobalt);color:#fff}
+.b-ai .bcard-arrow{background:rgba(255,255,255,.15);color:#fff}
+.bcard-stat-num{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.bcard-stat-lbl{font-size:12px;color:var(--muted);margin-top:2px}
+.bcard-stat-badge{display:inline-block;background:#ECFDF5;color:#059669;font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;margin-top:6px}
+.b-s4 .bcard-cta-label{font-size:13px;font-weight:600;color:var(--cobalt);margin-bottom:6px}
+.b-s4 .bcard-cta-sub{font-size:12px;color:var(--body)}
+.b-s4 .bcard-cta-link{margin-top:10px;font-size:13px;font-weight:600;color:var(--cobalt)}
+
+/* ── ARCHITECT ── */
+.architect{padding:88px 5%;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.architect-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1.7fr;gap:52px;align-items:start}
+.arch-img-card{background:var(--bg);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.arch-img-art{height:260px;background:linear-gradient(145deg,#EEF3FF,#F0FDF4,#FFF7ED);display:flex;align-items:center;justify-content:center}
+.arch-avatar{width:80px;height:80px;border-radius:50%;background:var(--cobalt);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;box-shadow:0 4px 18px var(--cobaltshadow)}
+.arch-card-body{padding:18px 22px;border-top:1px solid var(--border)}
+.arch-name{font-size:15px;font-weight:600;margin-bottom:3px}
+.arch-role{font-size:12px;color:var(--cobalt);font-weight:500}
+.arch-badge{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:6px 14px 6px 8px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.arch-badge-av{width:28px;height:28px;border-radius:50%;background:var(--cobalt);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.arch-badge-name{font-size:12px;font-weight:600;color:var(--head)}
+.arch-badge-title{font-size:10px;color:var(--muted)}
+.arch-eyebrow{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--cobalt);margin-bottom:10px}
+.arch-heading{font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-.5px;line-height:1.15;margin-bottom:6px}
+.arch-heading em{font-style:normal;color:var(--cobalt)}
+.arch-cred{display:inline-block;background:var(--cobaltlight);color:var(--cobalt);font-size:11px;font-weight:500;padding:4px 12px;border-radius:99px;margin-bottom:22px}
+.arch-quote{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:28px 30px;margin-bottom:24px;position:relative;overflow:hidden}
+.arch-quote::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cobalt),#6EA8FE)}
+.arch-quote-mark{font-size:52px;line-height:.7;color:var(--cobaltlight);font-family:Georgia,serif;margin-bottom:6px;display:block}
+.arch-quote p{font-size:14.5px;color:var(--body);line-height:1.85;margin-bottom:16px}
+.arch-quote p:last-child{margin-bottom:0}
+.arch-quote strong{color:var(--head);font-weight:600}
+.arch-highlights{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.arch-hl{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:6px 14px;font-size:12px;color:var(--body)}
+.arch-hl-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* ── INTELLIGENCE ── */
+.intel-section{padding:72px 5%;max-width:1200px;margin:0 auto}
+.intel-banner{background:linear-gradient(135deg,var(--cobalt),#1A3FCC);border-radius:20px;padding:40px 44px;margin-bottom:32px;display:flex;justify-content:space-between;align-items:center;gap:24px;position:relative;overflow:hidden}
+.intel-banner::before{content:'';position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.05)}
+.intel-banner h2{font-size:22px;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:-.3px}
+.intel-banner p{font-size:14px;color:rgba(255,255,255,.75);max-width:420px;line-height:1.65}
+.intel-stat-box{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:16px 24px;text-align:center;flex-shrink:0}
+.intel-stat-num{font-size:28px;font-weight:700;color:#fff}
+.intel-stat-lbl{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px}
+.intel-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.intel-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;transition:.2s}
+.intel-card:hover{border-color:var(--cobalt);box-shadow:0 4px 20px var(--cobaltshadow)}
+.intel-icon{width:42px;height:42px;border-radius:11px;background:var(--cobaltlight);display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:14px}
+.intel-card h3{font-size:15px;font-weight:600;margin-bottom:8px;letter-spacing:-.1px}
+.intel-card p{font-size:13px;color:var(--body);line-height:1.65}
+.chip{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:99px;margin-top:10px}
+.chip-blue{background:var(--cobaltlight);color:var(--cobalt)}
+.chip-green{background:#ECFDF5;color:#059669}
+.chip-orange{background:#FFF7ED;color:#EA580C}
+
+/* ── ESTIMATOR ── */
+.estimator{padding:80px 5%;background:var(--surface);border-top:1px solid var(--border)}
+.estimator-inner{max-width:640px;margin:0 auto}
+.prog-bar-wrap{margin-bottom:32px}
+.est-prog-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+.est-prog-track{height:4px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.est-prog-fill{height:100%;background:var(--cobalt);border-radius:99px;transition:width .5s}
+.est-card{background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:36px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.est-step-title{font-size:19px;font-weight:700;color:var(--head);margin-bottom:5px;letter-spacing:-.3px}
+.est-step-sub{font-size:13px;color:var(--muted);margin-bottom:26px}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:var(--surface);border:1.5px solid var(--border);color:var(--body);border-radius:11px;padding:13px 16px;font-size:13.5px;text-align:left;cursor:pointer;transition:.2s;font-family:'Segoe UI','Inter',sans-serif}
+.opt:hover{border-color:var(--cobalt);color:var(--head)}
+.opt.sel{border-color:var(--cobalt);background:var(--cobaltlight);color:var(--cobalt);font-weight:500}
+textarea.est-ta{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:11px;padding:14px;color:var(--head);font-size:13.5px;resize:none;outline:none;line-height:1.7;font-family:'Segoe UI','Inter',sans-serif;transition:.2s}
+textarea.est-ta:focus{border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(0,82,255,.08)}
+.est-input{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:11px;padding:13px 16px;color:var(--head);font-size:13.5px;outline:none;margin-bottom:12px;font-family:'Segoe UI','Inter',sans-serif;transition:.2s}
+.est-input:focus{border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(0,82,255,.08)}
+.est-nav{display:flex;justify-content:space-between;margin-top:22px}
+.btn-back{background:var(--surface);border:1.5px solid var(--border);color:var(--body);padding:11px 22px;border-radius:9px;font-size:13.5px;cursor:pointer;font-family:'Segoe UI','Inter',sans-serif;font-weight:500;transition:.2s}
+.btn-back:hover{border-color:var(--border2);color:var(--head)}
+.btn-next{background:var(--cobalt);border:none;color:#fff;padding:11px 26px;border-radius:9px;font-size:13.5px;font-weight:500;cursor:pointer;font-family:'Segoe UI','Inter',sans-serif;box-shadow:0 1px 4px var(--cobaltshadow);transition:.2s}
+.btn-next:hover{background:var(--cobalt2);box-shadow:0 4px 16px var(--cobaltshadow)}
+.success-wrap{text-align:center;padding:52px 20px}
+.success-icon{width:64px;height:64px;border-radius:50%;background:#ECFDF5;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:28px}
+.success-wrap h2{font-size:24px;font-weight:700;margin-bottom:8px}
+.success-wrap p{font-size:14px;color:var(--muted)}
+
+/* ── FOOTER ── */
+footer{background:var(--head);padding:52px 5% 28px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;max-width:1200px;margin:0 auto 36px}
+.footer-logo-txt{font-size:16px;font-weight:700;color:#fff}
+.footer-logo-txt span{color:var(--cobalt)}
+.footer-brand p{font-size:13px;color:#94A3B8;line-height:1.7;margin-top:10px;max-width:240px}
+.footer-col h5{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:#64748B;margin-bottom:14px}
+.footer-col a{display:block;font-size:13px;color:#94A3B8;margin-bottom:10px;cursor:pointer;text-decoration:none;transition:.2s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #1E293B;padding-top:20px;display:flex;justify-content:space-between;font-size:12px;color:#475569;max-width:1200px;margin:0 auto}
+
+/* ── RESPONSIVE ── */
+@media(max-width:860px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .hero{grid-template-columns:1fr;gap:40px;padding:60px 5%}
+  .hero-visual{display:none}
+  .bento{grid-template-columns:1fr 1fr}
+  .bcard{grid-column:span 1!important;grid-row:span 1!important}
+  .architect-inner{grid-template-columns:1fr}
+  .intel-grid{grid-template-columns:1fr}
+  .intel-banner{flex-direction:column}
+  .footer-grid{grid-template-columns:1fr}
+  .opt-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .bento{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">
+      <svg width="20" height="20" viewBox="0 0 36 36" fill="none"><path d="M10 26V12L18 23V12" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 12L23 23L28 12" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="nav-logo-text">Nova<span>Vista</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#services">Solutions</a>
+    <a href="#about">The Architect</a>
+    <a href="#intelligence">Intelligence</a>
+    <a href="#estimator">Estimator</a>
+  </div>
+  <a href="#estimator" class="nav-cta">Get a Quote</a>
+  <div class="hamburger" onclick="toggleMenu()" id="ham">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#services" onclick="closeMenu()">Solutions</a>
+  <a href="#about" onclick="closeMenu()">The Architect</a>
+  <a href="#intelligence" onclick="closeMenu()">Intelligence</a>
+  <a href="#estimator" onclick="closeMenu()">Estimator</a>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-label"><div class="ticker-dot"></div><span class="ticker-lbl">Tech Pulse</span></div>
+  <div class="ticker-wrap"><div class="ticker-track" id="tickerTrack"></div></div>
+</div>
+
+<!-- HERO -->
+<section id="home">
+<div class="hero">
+  <div>
+    <div class="hero-badge"><div class="hero-badge-dot"></div><span class="hero-badge-text">Available for new projects</span></div>
+    <h1>AI-powered growth for <span>serious</span> businesses.</h1>
+    <p>Nova Vista delivers intelligent automation, precision web infrastructure, and AI-first SEO — everything your business needs to scale at full speed.</p>
+    <div class="hero-btns">
+      <a href="#estimator" class="btn-primary">Get a Free Quote →</a>
+      <a href="#services" class="btn-secondary">Explore Solutions</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">50+</div><div class="stat-label">Projects delivered</div></div>
+      <div><div class="stat-num">3x</div><div class="stat-label">Average ROI</div></div>
+      <div><div class="stat-num">24h</div><div class="stat-label">Response time</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hv-card">
+      <div class="hv-top"><div class="hv-icon">🤖</div><div class="hv-badge-live">Live</div></div>
+      <div class="hv-title">Automation Pipeline Active</div>
+      <div class="hv-sub">Lead nurturing · CRM sync · Reporting</div>
+      <div class="prog-item"><span class="prog-lbl">n8n</span><div class="prog-bg"><div class="prog-fill" style="width:88%"></div></div><span class="prog-pct">88%</span></div>
+      <div class="prog-item"><span class="prog-lbl">Voiceflow</span><div class="prog-bg"><div class="prog-fill" style="width:74%"></div></div><span class="prog-pct">74%</span></div>
+      <div class="prog-item"><span class="prog-lbl">Agents</span><div class="prog-bg"><div class="prog-fill" style="width:61%"></div></div><span class="prog-pct">61%</span></div>
+    </div>
+    <div class="hv-row">
+      <div class="hv-mini"><div style="font-size:13px;margin-bottom:6px">📈</div><div class="hv-mini-num">+143%</div><div class="hv-mini-lbl">Organic traffic</div></div>
+      <div class="hv-mini"><div style="font-size:13px;margin-bottom:6px">⚡</div><div class="hv-mini-num">0.8s</div><div class="hv-mini-lbl">Page load time</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- BENTO SERVICES -->
+<section id="services">
+<div class="bento-section">
+  <div class="section-eyebrow">Solutions</div>
+  <div class="section-title">Everything your business needs.</div>
+  <div class="section-sub">Three core disciplines, delivered with precision and measured by real outcomes.</div>
+  <div class="bento">
+    <a href="#estimator" class="bcard b-ai">
+      <div class="bcard-icon">🤖</div>
+      <div class="bcard-title">AI Automation</div>
+      <div class="bcard-desc">End-to-end pipelines built with n8n, Voiceflow, and custom AI agents. Your business, running on autopilot 24/7.</div>
+      <div class="bcard-pills"><span class="bcard-pill">n8n</span><span class="bcard-pill">Voiceflow</span><span class="bcard-pill">AI Agents</span><span class="bcard-pill">Zapier</span></div>
+      <div class="bcard-arrow">→</div>
+    </a>
+    <a href="#estimator" class="bcard b-web">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div class="bcard-icon" style="margin-bottom:0">🌐</div><span style="font-size:11px;background:#F0FDF4;color:#059669;padding:3px 10px;border-radius:99px;font-weight:500">Performance</span></div>
+      <div class="bcard-title">Web Infrastructure</div>
+      <div class="bcard-desc">Webflow, WordPress, Next.js — precision-built architecture optimized for speed, security, and scale.</div>
+      <div class="bcard-pills"><span class="bcard-pill">Webflow</span><span class="bcard-pill">Next.js</span><span class="bcard-pill">Vercel</span></div>
+      <div class="bcard-arrow">→</div>
+    </a>
+    <a href="#estimator" class="bcard b-seo">
+      <div class="bcard-icon">🔍</div>
+      <div class="bcard-title">SEO & AEO</div>
+      <div class="bcard-desc">Own traditional search and AI-generated answers. Optimized for ChatGPT, Perplexity & Google SGE.</div>
+      <div class="bcard-pills"><span class="bcard-pill">AEO</span><span class="bcard-pill">Schema</span></div>
+      <div class="bcard-arrow">→</div>
+    </a>
+    <div class="bcard b-s1"><div class="bcard-stat-num">50+</div><div class="bcard-stat-lbl">Projects delivered</div><div class="bcard-stat-badge">↑ Growing</div></div>
+    <div class="bcard b-s2"><div class="bcard-stat-num">3x</div><div class="bcard-stat-lbl">Average client ROI</div><div class="bcard-stat-badge">↑ Verified</div></div>
+    <div class="bcard b-s3"><div class="bcard-stat-num">24h</div><div class="bcard-stat-lbl">Guaranteed response</div><div class="bcard-stat-badge">↑ Always</div></div>
+    <a href="#estimator" class="bcard b-s4" style="text-decoration:none">
+      <div class="b-s4 bcard-cta-label">Ready to start?</div>
+      <div class="b-s4 bcard-cta-sub">Get a free quote in 2 minutes</div>
+      <div class="b-s4 bcard-cta-link">Get started →</div>
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- THE ARCHITECT -->
+<section id="about">
+<div class="architect">
+  <div class="architect-inner">
+    <div class="arch-img-card">
+      <div class="arch-img-art"><div class="arch-avatar">AE</div></div>
+      <div class="arch-card-body">
+        <div class="arch-name">Alyan Ejaz</div>
+        <div class="arch-role">Founder, Nova Vista · B.S. Computer Science</div>
+      </div>
+    </div>
+    <div>
+      <div class="arch-badge">
+        <div class="arch-badge-av">AE</div>
+        <div><div class="arch-badge-name">Alyan Ejaz</div><div class="arch-badge-title">Founder, Nova Vista</div></div>
+      </div>
+      <div class="arch-eyebrow">The Architect</div>
+      <h2 class="arch-heading">Building at the intersection of<br><em>AI and business.</em></h2>
+      <div class="arch-cred">B.S. Computer Science · AI Automation Specialist</div>
+      <div class="arch-quote">
+        <span class="arch-quote-mark">"</span>
+        <p>I am <strong>Alyan Ejaz</strong>, founder of Nova Vista. With a background in Computer Science and a deep focus on agentic systems, I help businesses bridge the gap between <strong>cutting-edge AI</strong> and real-world execution.</p>
+        <p>My vision for Nova Vista is simple: to replace manual friction with <strong>intelligent autonomy</strong>. Whether it's architecting complex n8n workflows, building AI-first web infrastructure, or optimizing for the next era of search — I am dedicated to building the digital systems that allow companies to <strong>scale without limits.</strong></p>
+      </div>
+      <div class="arch-highlights">
+        <div class="arch-hl"><div class="arch-hl-dot" style="background:var(--cobalt)"></div>n8n Workflow Architecture</div>
+        <div class="arch-hl"><div class="arch-hl-dot" style="background:#10B981"></div>AI-First Web Infrastructure</div>
+        <div class="arch-hl"><div class="arch-hl-dot" style="background:#8B5CF6"></div>Next-Era Search Optimization</div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#estimator" class="btn-primary">Consult with Alyan →</a>
+        <a href="#services" class="btn-secondary">View Solutions</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- INTELLIGENCE -->
+<section id="intelligence">
+<div class="intel-section">
+  <div class="section-eyebrow">Intelligence Hub</div>
+  <div class="section-title" style="margin-bottom:32px">The AI landscape, <span style="color:var(--cobalt)">decoded.</span></div>
+  <div class="intel-banner">
+    <div><h2>Stay ahead of the curve.</h2><p>Understand why AI automation, modern web infrastructure, and answer-engine optimization are no longer optional for competitive businesses.</p></div>
+    <div class="intel-stat-box"><div class="intel-stat-num">2026</div><div class="intel-stat-lbl">Year of AI-first ops</div></div>
+  </div>
+  <div class="intel-grid">
+    <div class="intel-card"><div class="intel-icon">🤖</div><h3>Why AI Automation?</h3><p>Businesses using AI automation report 40–70% reduction in manual task overhead. The competitive moat is widening — early adopters dominate.</p><span class="chip chip-blue">40–70% efficiency gain</span></div>
+    <div class="intel-card"><div class="intel-icon">🔍</div><h3>AEO Is the New SEO</h3><p>As AI-powered search (ChatGPT, Perplexity, SGE) becomes mainstream, Answer Engine Optimization is the new battleground for brand visibility.</p><span class="chip chip-green">60% of searches → AI answers</span></div>
+    <div class="intel-card"><div class="intel-icon">🌐</div><h3>Web Infra Maturity</h3><p>Edge-deployed, globally cached, security-hardened infrastructure is table stakes. A slow website loses business silently and consistently.</p><span class="chip chip-orange">1s delay = 7% conversion drop</span></div>
+    <div class="intel-card"><div class="intel-icon">🧠</div><h3>The Agent Economy</h3><p>AI agents that book meetings, qualify leads, and generate reports autonomously are no longer science fiction — they're shipping into production today.</p><span class="chip chip-blue">$15B agent market by 2028</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ESTIMATOR -->
+<section id="estimator">
+<div class="estimator">
+  <div class="section-eyebrow" style="text-align:center">Project Estimator</div>
+  <div class="section-title" style="text-align:center;margin-bottom:40px">Get a <span style="color:var(--cobalt)">free quote.</span></div>
+  <div class="estimator-inner">
+    <div id="est-form">
+      <div class="prog-bar-wrap">
+        <div class="est-prog-meta"><span id="prog-label">Step 1 of 5</span><span id="prog-pct">0% complete</span></div>
+        <div class="est-prog-track"><div class="est-prog-fill" id="prog-fill" style="width:0%"></div></div>
+      </div>
+      <div class="est-card"><div id="est-content"></div></div>
+      <div class="est-nav">
+        <button class="btn-back" id="btn-back" onclick="estBack()" style="visibility:hidden">← Back</button>
+        <button class="btn-next" id="btn-next" onclick="estNext()">Next →</button>
+      </div>
+    </div>
+    <div id="est-success" style="display:none">
+      <div class="success-wrap">
+        <div class="success-icon">✅</div>
+        <h2>Request received!</h2>
+        <p>We'll review your project and be in touch within 24 hours.</p>
+        <button class="btn-primary" style="margin:24px auto 0;display:inline-flex" onclick="resetEst()">Submit another →</button>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+        <svg width="26" height="26" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#0052FF"/><path d="M10 26V12L18 23V12" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 12L23 23L28 12" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="footer-logo-txt">Nova<span>Vista</span></div>
+      </div>
+      <p>AI-powered automation, precision web infrastructure, and next-gen SEO — by Alyan Ejaz.</p>
+    </div>
+    <div class="footer-col"><h5>Solutions</h5><a href="#services">AI Automation</a><a href="#services">Web Infrastructure</a><a href="#services">SEO & AEO</a></div>
+    <div class="footer-col"><h5>Company</h5><a href="#about">The Architect</a><a href="#intelligence">Intelligence Hub</a><a href="#estimator">Get a Quote</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Alyan Ejaz · Nova Vista. All rights reserved.</span><span>Built with Next.js</span></div>
+</footer>
+
+<script>
+// Ticker
+const headlines=['🤖 OpenAI releases GPT-5 with reasoning breakthroughs','⚡ n8n raises $12M to expand AI workflow automation','🔍 Google SGE reshaping how brands appear in search','🧠 Anthropic Claude sets new LLM benchmarks','🌐 Webflow launches AI-assisted design tools','📈 AEO adoption surges among Fortune 500 brands','🚀 Voiceflow adds multi-agent orchestration','💡 Answer Engine Optimization becomes mainstream'];
+const t=document.getElementById('tickerTrack');
+[...headlines,...headlines].forEach(h=>{const s=document.createElement('span');s.className='ticker-item';s.textContent=h;t.appendChild(s);});
+
+// Mobile menu
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+
+// Estimator
+const steps=[
+  {title:"What do you need?",sub:"Select all that apply.",field:"services",type:"multi",opts:["AI Automation","Web Infrastructure","SEO & AEO","Strategy Consultation"]},
+  {title:"What's your budget?",sub:"Helps us tailor the right scope.",field:"budget",type:"single",opts:["Under $500","$500 – $2,000","$2,000 – $5,000","$5,000+"]},
+  {title:"What's your timeline?",sub:"When do you need this done?",field:"timeline",type:"single",opts:["ASAP (1–2 weeks)","1 Month","2–3 Months","Flexible"]},
+  {title:"Tell us about your project",sub:"A short description helps us prepare.",field:"desc",type:"textarea"},
+  {title:"Your contact details",sub:"We'll be in touch within 24 hours.",field:"contact",type:"contact"},
+];
+let step=0,data={services:[],budget:'',timeline:'',desc:'',name:'',email:''};
+function render(){
+  const s=steps[step];
+  const pct=Math.round((step/steps.length)*100);
+  document.getElementById('prog-label').textContent=`Step ${step+1} of ${steps.length}`;
+  document.getElementById('prog-pct').textContent=`${pct}% complete`;
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('btn-back').style.visibility=step>0?'visible':'hidden';
+  document.getElementById('btn-next').textContent=step===steps.length-1?'Submit Request →':'Next →';
+  let h=`<div class="est-step-title">${s.title}</div><div class="est-step-sub">${s.sub}</div>`;
+  if(s.type==='multi'||s.type==='single'){
+    h+='<div class="opt-grid">';
+    s.opts.forEach(o=>{const sel=s.type==='multi'?data[s.field].includes(o):data[s.field]===o;h+=`<button class="opt${sel?' sel':''}" onclick="tog('${s.field}','${o}','${s.type}')">${o}</button>`;});
+    h+='</div>';
+  }else if(s.type==='textarea'){
+    h+=`<textarea class="est-ta" rows="5" placeholder="Describe your project goals, current challenges, and any requirements..." oninput="data.desc=this.value">${data.desc}</textarea>`;
+  }else{
+    h+=`<input class="est-input" type="text" placeholder="Your full name" value="${data.name}" oninput="data.name=this.value"/>`;
+    h+=`<input class="est-input" type="email" placeholder="Your email address" value="${data.email}" oninput="data.email=this.value"/>`;
+  }
+  document.getElementById('est-content').innerHTML=h;
+}
+function tog(f,v,t){if(t==='multi'){const a=data[f];data[f]=a.includes(v)?a.filter(x=>x!==v):[...a,v];}else data[f]=v;render();}
+function estNext(){if(step<steps.length-1){step++;render();}else{document.getElementById('est-form').style.display='none';document.getElementById('est-success').style.display='block';}}
+function estBack(){if(step>0){step--;render();}}
+function resetEst(){step=0;data={services:[],budget:'',timeline:'',desc:'',name:'',email:''};document.getElementById('est-form').style.display='block';document.getElementById('est-success').style.display='none';render();}
+render();
+</script>
+</body>
+</html>
